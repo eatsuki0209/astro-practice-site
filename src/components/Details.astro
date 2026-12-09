@@ -1,0 +1,33 @@
+---
+interface Props {
+  summary: string[];
+  content: string[];
+}
+
+const { summary, content } = Astro.props;
+---
+
+<details
+  class="group [counter-increment:count] details-content:h-0 details-content:overflow-hidden details-content:rounded-b-2xl details-content:bg-blue-100 details-content:transition-[height,content-visibility] details-content:transition-discrete details-content:duration-300 open:details-content:h-auto"
+>
+  <summary
+    class="grid cursor-pointer grid-cols-[auto_1fr_auto] gap-4 rounded-xl bg-blue-800 p-4 text-base font-bold text-white transition-[border-radius,opacity] group-open:rounded-b-none before:text-xl before:content-['Q'counter(count)'.'] hover:opacity-80 md:p-6 md:text-lg md:before:text-2xl"
+  >
+    {summary.map((text) => <span>{text}</span>)}
+
+    <div class="relative size-4.25 self-center">
+      <div
+        class="absolute top-1/2 left-1/2 h-0.75 w-4.25 -translate-1/2 bg-current"
+      >
+      </div>
+      <div
+        class="absolute top-1/2 left-1/2 h-0.75 w-4.25 -translate-1/2 rotate-90 bg-current transition-transform duration-300 group-open:rotate-0"
+      >
+      </div>
+    </div>
+  </summary>
+
+  <p class="p-4 font-bold md:p-10 md:text-base">
+    {content.map((text) => <span class="block">{text}</span>)}
+  </p>
+</details>

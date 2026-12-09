@@ -1,0 +1,506 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import Picture from "../components/Picture.astro";
+import Button from "../components/Button.astro";
+import Details from "../components/Details.astro";
+
+// Hero
+
+import StudentHero from "../components/StudentHero.astro";
+import BgPlatformHeader from "../assets/bg-platform-header.svg";
+
+// 大学生の方へ
+
+import forUniversityStudentPc from "../assets/for-university-student.svg";
+import forUniversityStudentSp from "../assets/for-university-student-sp.svg";
+
+import CloudLeftPc from "../assets/cloud-left-1.svg";
+import CloudLeftSp from "../assets/cloud-left-blue-sp.svg";
+
+// worries
+
+import TreeTop from "../assets/tree-top-1.svg";
+
+import InterviewPc from "../assets/interview.jpg";
+import InterviewSp from "../assets/interview-sp.jpg";
+import WomenPc from "../assets/women.jpg";
+import WomenSp from "../assets/women-sp.jpg";
+import DisabilitiesPc from "../assets/disabilities.jpg";
+import DisabilitiesSp from "../assets/disabilities-sp.jpg";
+import LearnPc from "../assets/learn-1.jpg";
+import LearnSp from "../assets/learn-1-sp.jpg";
+
+const worries = [
+  {
+    title: "就職活動について",
+    imageSp: InterviewSp,
+    imagePc: InterviewPc,
+    items: [
+      "面接で失敗して中々受からない",
+      "何から始めたら良いか分からない",
+      "就職活動しなくてはいけないのに出来ないままでいる",
+    ],
+  },
+  {
+    title: "自分の適職について",
+    imageSp: WomenSp,
+    imagePc: WomenPc,
+    items: [
+      "職場実習をして自分に何が向いているか試したい",
+      "自分にどんな働き方があっているか相談したい",
+    ],
+  },
+  {
+    title: "障害者雇用について",
+    imageSp: DisabilitiesSp,
+    imagePc: DisabilitiesPc,
+    items: [
+      "新卒の就職と障害者の就職は何が違うか知りたい",
+      "障害者雇用でどんな配慮をお願いしたらいいか",
+    ],
+  },
+  {
+    title: "発達障害や精神疾患",
+    imageSp: LearnSp,
+    imagePc: LearnPc,
+    items: [
+      "自分は発達障害なんだろうか",
+      "自分の障害や病気についてよく分からなくて相談したい",
+      "医療機関に行った方が良いか相談したい",
+    ],
+  },
+];
+
+import MountainSp from "../assets/mountain-1-sp.svg";
+import MountainPc from "../assets/mountain-1.svg";
+import TreeBottomSp from "../assets/tree-bottom-1-sp.svg";
+import TreeBottomPc from "../assets/tree-bottom-1.svg";
+
+// activities
+
+import Activity1 from "../assets/1-1.svg";
+import Activity2 from "../assets/2-1.svg";
+import Activity3 from "../assets/3-1.svg";
+import Activity4 from "../assets/4-1.svg";
+
+const activities = [
+  {
+    title: ["大学生の", "就職相談"],
+    image: Activity3,
+  },
+  {
+    title: ["中途退学者", "進路相談"],
+    image: Activity2,
+  },
+  {
+    title: ["専門学校生の", "メンタルヘルス相談"],
+    image: Activity1,
+  },
+  {
+    title: ["LD児童の", "コンサルテーション"],
+    image: Activity4,
+  },
+];
+
+// flow
+
+import MailPc from "../assets/mail-1.svg";
+import MailSp from "../assets/mail-1-sp.svg";
+import PhonePc from "../assets/phone-1.svg";
+import PhoneSp from "../assets/phone-1-sp.svg";
+import CalendarPc from "../assets/calendar-1.svg";
+import CalendarSp from "../assets/calendar-1-sp.svg";
+import MessagePc from "../assets/message-1.svg";
+import MessageSp from "../assets/message-1-sp.svg";
+
+const flowSections = [
+  {
+    imagePc: MailPc,
+    imageSp: MailSp,
+    title: ["メール・LINEでの申し込み"],
+    description: [
+      "問い合わせ",
+      "LINEでのお問い合わせ",
+      "メールでのお問い合わせ",
+    ],
+  },
+  {
+    imagePc: PhonePc,
+    imageSp: PhoneSp,
+    title: ["当方から折り返し連絡をいたします"],
+    description: [
+      "担当者が一人で対応しているため、",
+      "面談や企業実習のための訪問などによりご連絡が遅くなってしまう場合があることがあります。",
+    ],
+  },
+  {
+    imagePc: CalendarPc,
+    imageSp: CalendarSp,
+    title: ["日程決め"],
+    description: ["希望日時、相談の大まかな内容などをお聞きします。"],
+  },
+  {
+    imagePc: MessagePc,
+    imageSp: MessageSp,
+    title: ["ご相談"],
+    description: [
+      "相談に関する疑問があれば、ご遠慮なくお尋ねください。お問合せにはメールで返事を差し上げます。",
+    ],
+  },
+];
+
+import Birds from "../assets/birds-with-mountains-green.svg";
+
+import Map from "../assets/map-1.svg";
+
+import MailIcon from "../assets/mail-dark-brown.svg";
+
+import { FAQ } from "../consts";
+---
+
+<Layout class="bg-white text-sm leading-[2.25] font-medium">
+  <div class="relative bg-[#fcf7d0] pt-30 pb-28">
+    <div class="container">
+      <h1
+        class="text-2xl leading-[1.75] font-medium md:text-4xl [&>span]:block [&>span>span]:block md:[&>span>span]:inline"
+      >
+        <span><span>マイノリティな</span><span>生徒と</span></span>
+        <span>明るい未来へ</span>
+      </h1>
+      <StudentHero class="absolute right-0 bottom-8 left-0 z-10 w-full" />
+    </div>
+    <Image
+      src={BgPlatformHeader}
+      alt=""
+      class="absolute -bottom-112.5 left-1/2 w-247.5 -translate-x-1/2"
+    />
+  </div>
+
+  <section class="relative py-12">
+    <div class="container">
+      <h2>
+        <Picture
+          pc={forUniversityStudentPc}
+          sp={forUniversityStudentSp}
+          alt=""
+          aria-hidden="true"
+          class="mx-auto"
+        />
+        <span
+          class="mt-8 grid grid-cols-[repeat(3,auto)] items-center justify-center gap-4 text-center text-base font-bold before:h-1.25 before:w-22 before:bg-[url(/assets/wave-light-green-sp.svg)] after:h-1.25 after:w-22 after:bg-[url(/assets/wave-light-green-sp.svg)] md:text-3xl md:before:h-1.5 md:before:w-55.25 md:before:bg-[url(/assets/wave-light-green.svg)] md:after:h-1.5 md:after:w-55.25 md:after:bg-[url(/assets/wave-light-green.svg)] [&>span]:block"
+          >大学生の方へ</span
+        >
+      </h2>
+
+      <p
+        class="mt-8 text-center text-sm leading-[2.5] [&>span]:block [&>span>span]:block md:[&>span>span]:inline"
+      >
+        <span>相談室 カクカクシカジカは、</span>
+        <span>
+          <span>学生の皆さんが悩んでいることや、</span>
+          <span>困っていることを</span>
+        </span>
+        <span>
+          <span>一緒に解消していきたいと</span>
+          <span>思っていますので、</span>
+        </span>
+        <span>お気軽にご相談ください。</span>
+      </p>
+    </div>
+    <Picture
+      pc={CloudLeftPc}
+      sp={CloudLeftSp}
+      alt=""
+      class="absolute bottom-0 left-0 md:bottom-12 md:w-60"
+    />
+  </section>
+
+  <section class="relative pt-12 pb-12">
+    <Picture
+      pc={TreeTop}
+      sp={TreeTop}
+      alt=""
+      class="absolute -top-4 right-10 w-20 md:-top-24 md:right-12 md:w-auto"
+    />
+
+    <div class="container">
+      <div
+        class="rounded-2xl bg-[#e0eeff] bg-[url(/assets/wave-white-sp.png)] bg-size-[100%_150px] bg-bottom bg-no-repeat p-4 pt-12 pb-28 md:rounded-4xl md:bg-[url(/assets/wave-white.png)] md:bg-size-[100%_140px] md:p-8 md:pt-20 md:pb-60"
+      >
+        <h2
+          class="mb-8 text-center text-2xl font-bold md:text-4xl [&>span]:block md:[&>span]:inline"
+        >
+          <span>こんなお悩み</span><span>抱えていませんか？</span>
+        </h2>
+
+        <p
+          class="text-center text-sm leading-[2.5] [&>span]:block [&>span>span]:block md:[&>span>span]:inline"
+        >
+          <span>
+            <span>専門学校ではカウンセラーが</span>
+            <span>在籍していることが少なく、</span>
+          </span>
+          <span>
+            <span>困った時に相談できないことも</span>
+            <span>あるかもしれません。</span>
+          </span>
+          <span>一度私たちに相談してみませんか？</span>
+        </p>
+
+        <div class="mt-8 grid gap-8 md:mt-12 md:grid-cols-2">
+          {
+            worries.map((worry) => (
+              <section class="grid grid-rows-[auto_auto_1fr]">
+                <h3 class="relative z-10 mx-auto -mb-4 w-full max-w-70 rounded-full bg-white p-2 text-center text-lg font-bold text-blue-800">
+                  {worry.title}
+                </h3>
+
+                <picture>
+                  <source media="(width >= 48rem)" srcset={worry.imagePc.src} />
+                  <img src={worry.imageSp.src} alt="" class="rounded-t-2xl" />
+                </picture>
+
+                <ul class="grid place-content-start gap-2 rounded-b-2xl bg-white p-4 text-center [&>li]:before:me-2 [&>li]:before:inline-block [&>li]:before:h-3.25 [&>li]:before:w-5.75 [&>li]:before:bg-[url(/assets/tick-yellow.svg)]">
+                  {worry.items.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </section>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <Picture
+      pc={TreeBottomPc}
+      sp={TreeBottomSp}
+      alt=""
+      class="absolute bottom-0 left-4 md:bottom-12"
+    />
+
+    <Picture
+      pc={MountainPc}
+      sp={MountainSp}
+      alt=""
+      class="absolute right-0 bottom-10 md:bottom-0 md:w-56"
+    />
+  </section>
+
+  <section class="py-4">
+    <div class="container">
+      <h2 class="text-center text-2xl font-bold md:text-4xl [&>span]:block">
+        私たちの活動
+      </h2>
+
+      <p
+        class="mt-6 text-center text-sm leading-[2.5] [&>span]:block [&>span>span]:block md:[&>span>span]:inline"
+      >
+        <span>
+          <span>NPO法人多様な学生の支援を本気で</span>
+          <span>考える会では、制度の狭間にあって公的な</span>
+          <span>支援を受けることができない</span>
+        </span>
+        <span>
+          <span>大学生や専門学校生を対象に、</span>
+          <span>就職の相談支援や職場実習の調整などの</span>
+          <span>支援活動を行っています。</span>
+        </span>
+      </p>
+
+      <ul
+        class="mt-8 grid grid-cols-2 gap-x-2 gap-y-8 md:mt-12 md:grid-cols-[repeat(4,minmax(0,auto))] md:justify-center md:gap-8"
+      >
+        {
+          activities.map((activity) => (
+            <li class="flex flex-col items-center gap-3">
+              <div class="grid size-32 place-content-center rounded-full bg-yellow-300 md:size-40">
+                <Image src={activity.image} alt="" />
+              </div>
+              <p class="text-center text-sm font-bold">
+                {activity.title.map((text) => (
+                  <span class="block">{text}</span>
+                ))}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section
+    class="relative bg-[#fcf7d0] before:block before:h-12 before:w-full before:bg-[url(/assets/wave-white-lg-sp.png)] before:bg-size-[100%_100%] before:bg-no-repeat after:relative after:z-10 after:block after:h-24 after:bg-[url(/assets/wave.svg)] after:bg-bottom after:bg-repeat-x md:before:h-24 md:before:bg-[url(/assets/wave-white-lg.png)]"
+  >
+    <div class="container">
+      <div
+        class="rounded-4xl bg-[#f9efa9] p-4 pt-10 md:rounded-[4rem] md:px-8 md:py-20"
+      >
+        <h2
+          class="grid place-items-center gap-2 text-center text-2xl font-bold after:block after:h-1.5 after:w-38.75 after:bg-[url(/assets/wave-green-sp.svg)] md:gap-8 md:text-4xl md:after:w-55.25 md:after:bg-[url(/assets/wave-light-green.svg)]"
+        >
+          利用までの流れ
+        </h2>
+
+        <div class="mt-8 grid gap-8 md:mt-16 md:grid-cols-2 md:gap-x-4">
+          {
+            flowSections.map((section) => (
+              <section class="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-4 [grid-template-areas:'image_title''text_text'] md:grid-cols-[100px_1fr] md:grid-rows-[auto_1fr] md:items-stretch md:[grid-template-areas:'image_title''image_text']">
+                <picture class="[grid-area:image]">
+                  <source
+                    media="(width >= 48rem)"
+                    srcset={section.imagePc.src}
+                  />
+                  <img src={section.imageSp.src} alt="" />
+                </picture>
+
+                <h3 class="text-base font-bold [grid-area:title] md:text-lg">
+                  {section.title.map((text) => (
+                    <span class="block">{text}</span>
+                  ))}
+                </h3>
+
+                <p class="[grid-area:text] md:text-xs">
+                  {section.description.map((text) => (
+                    <span class="block">{text}</span>
+                  ))}
+                </p>
+              </section>
+            ))
+          }
+        </div>
+
+        <section
+          class="relative mt-8 rounded-2xl bg-white px-4 py-10 text-center before:absolute before:top-4 before:left-4 before:size-3 before:rounded-full before:bg-blue-700 after:absolute after:top-4 after:right-4 after:size-3 after:rounded-full after:bg-blue-700 md:mt-20"
+        >
+          <div
+            class="before:absolute before:bottom-4 before:left-4 before:size-3 before:rounded-full before:bg-blue-700 after:absolute after:right-4 after:bottom-4 after:size-3 after:rounded-full after:bg-blue-700"
+          >
+            <h3 class="mb-4 text-2xl font-bold text-blue-600">
+              初回相談の方へ
+            </h3>
+
+            <p class="leading-[2.5] [&>span]:block">
+              <span
+                >ご本人が来られない場合はご家族や周りの方がお出でいただくことも可能です。</span
+              >
+              <span
+                >相談されたいこと、困っておられることなどについてお聴きし、</span
+              >
+              <span>情報のご提供や相談の方針について話し合います。</span>
+              <span>ご希望、疑問点などをお気軽にお尋ねください。</span>
+              <span
+                >１回のみのガイダンス的、緊急対応的な相談にも応じております。</span
+              >
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <Image
+        src={Birds}
+        alt=""
+        class="absolute right-0 bottom-0 hidden h-40 w-auto md:block"
+      />
+    </div>
+  </section>
+
+  <section class="py-4 md:pt-32 md:pb-12">
+    <div class="container">
+      <h2 class="mb-8 text-center text-2xl font-bold md:mb-16 md:text-4xl">
+        よくある質問
+      </h2>
+
+      <div class="grid gap-15 md:gap-32">
+        {
+          FAQ.map((faq) => (
+            <section class="grid gap-4 [counter-reset:count] md:gap-8">
+              <h3 class="text-xl font-bold md:text-2xl">{faq.title}</h3>
+
+              {faq.items.map((item) => (
+                <Details summary={item.q} content={item.a} />
+              ))}
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="pt-4 pb-12 md:pt-16 md:pb-32">
+    <div class="container">
+      <h2 class="mb-14 text-2xl font-bold md:mb-8 md:text-4xl">アクセス</h2>
+
+      <div
+        class="grid gap-6 md:grid-cols-2 md:[grid-template-areas:'desc_address''image_contact''map_map']"
+      >
+        <p
+          class="rounded-2xl bg-pink-100 p-4 text-center font-bold md:text-base md:[grid-area:desc]"
+        >
+          地下鉄東豊線 北13条駅から徒歩4分
+        </p>
+
+        <Image
+          src={Map}
+          alt="相談室 カクカクシカジカ"
+          class="mx-auto md:[grid-area:image]"
+        />
+
+        <address
+          class="not-italic md:text-base md:[grid-area:address] [&>span]:block"
+        >
+          <span>〒065-0011</span>
+          <span>札幌市東区北11条東1丁目1-40 SAKURA-N11</span>
+        </address>
+
+        <iframe
+          class="h-50 w-full rounded-xl md:mt-8 md:h-108 md:[grid-area:map]"
+          src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d11657.669856866845!2d141.354546!3d43.074718!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5f0b290cb2196043%3A0xa6bff185732c5151!2zU0FLVVJBLU4xMe-9nFNLWS1PRkZJQ0XvvIjjgrnjgqvjgqTjgqrjg5XjgqPjgrnvvIk!5e0!3m2!1sja!2sus!4v1773721726524!5m2!1sja!2sus"
+          width="600"
+          height="450"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        >
+        </iframe>
+
+        <section class="md:[grid-area:contact]">
+          <h2 class="mb-4 flex items-center gap-2 text-xl font-bold">
+            <Image src={MailIcon} alt="" class="inline" />
+            お問い合わせ
+          </h2>
+
+          <p class="md:text-base [&>span]:block">
+            <span>E-mail、もしくはLINEにて</span>
+            <span>お問合わせ下さいますようお願いいたします。</span>
+            <span>お気軽にご連絡ください。</span>
+          </p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative bg-[#fcf7d0] pt-16 pb-12 md:pt-24 md:pb-20">
+    <div
+      class="absolute top-0 h-2.5 w-full bg-[url(/assets/wave-sp.png)] bg-position-[center_top] bg-repeat-x md:h-4.25 md:-scale-y-100 md:bg-[url(/assets/wave.svg)]"
+    >
+    </div>
+    <div class="container">
+      <div class="grid gap-8">
+        <h2 class="text-center text-2xl font-bold md:text-4xl">無料相談</h2>
+
+        <p class="text-center [&>span]:block">
+          <span>いつでも無料相談受付中です！</span>
+          <span>ラインやフォームからお気軽にご相談ください。</span>
+        </p>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          <Button href="">無料相談はこちら</Button>
+          <Button href="">LINE相談はこちら</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

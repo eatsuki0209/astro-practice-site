@@ -1,0 +1,38 @@
+---
+interface Props {
+  href?: string;
+  accent?: string;
+  onAccent?: string;
+  className?: string;
+  // [key: string]: any; その他の属性（target, type, onclickなど）を受け取るため
+}
+
+const {
+  href,
+  accent = "black",
+  onAccent = "white",
+  className,
+  ...rest
+} = Astro.props;
+
+const Element = href ? "a" : "button";
+
+const style = {
+  "--accent": accent,
+  "--on-accent": onAccent,
+};
+---
+
+<Element
+  href={href}
+  style={style}
+  class:list={[
+    "grid w-full place-content-center rounded-full border px-8 py-4 font-bold transition",
+    "border-(--accent) bg-(--accent) text-(--on-accent)",
+    "hover:bg-(--on-accent) hover:text-(--accent)",
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+</Element>

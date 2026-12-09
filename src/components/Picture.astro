@@ -1,0 +1,15 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"img"> {
+  pc: ImageMetadata;
+  sp: ImageMetadata;
+}
+
+const { pc, sp, ...attrs } = Astro.props;
+---
+
+<picture>
+  <source media="(width >= 48rem)" srcset={pc.src} />
+  <img src={sp.src} {...attrs} />
+</picture>

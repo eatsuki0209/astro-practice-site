@@ -1,0 +1,67 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+@tailwind utilities;
+
+@plugin "@tailwindcss/forms" {
+  strategy: "class"; /* only generate classes */
+}
+
+@layer base {
+  :root {
+    interpolate-size: allow-keywords; /* height: auto をアニメーション可能にする */
+  }
+}
+
+@layer components {
+  .form-input-basic {
+    @apply rounded-md border-gray-300 p-2.5 ring-blue-500/30 transition duration-300 ease-in-out outline-none;
+
+    /* フォーカス時のスタイル */
+    @apply focus:ring-4;
+  }
+
+  .label-required {
+    @apply before:me-1 before:text-blue-700 before:content-['*'];
+  }
+}
+
+@theme {
+  --container-center: true;
+  --container-padding: 2rem;
+  --spacing-container-padding: 1rem;
+
+  --animate-cloud: animate-cloud 3s ease-out infinite alternate;
+  @keyframes animate-cloud {
+    0% {
+      translate: -50%;
+    }
+    100% {
+      translate: -55%;
+    }
+  }
+
+  --animate-balloon: animate-balloon 1.5s ease-out infinite alternate;
+  @keyframes animate-balloon {
+    0% {
+      translate: 0 0;
+    }
+    100% {
+      translate: 0 0.5rem;
+    }
+  }
+
+  --animate-dot: animate-dot 1.5s ease-out infinite alternate;
+  @keyframes animate-dot {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+}
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}

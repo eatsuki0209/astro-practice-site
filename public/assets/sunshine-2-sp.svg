@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="375" height="558" viewBox="0 0 375 558">
+  <defs>
+    <linearGradient id="linear-gradient" x1="0.554" y1="0.602" x2="0.867" y2="-0.071" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#eb9f4e" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fae8d5"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="0.261" y1="1.039" x2="0.762" y2="0.146" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_1313" data-name="Rectangle 1313" width="219.043" height="388.675" fill="url(#linear-gradient)"/>
+    </clipPath>
+    <clipPath id="clip-path-2">
+      <rect id="Rectangle_1313-2" data-name="Rectangle 1313" width="216.704" height="325.346" fill="url(#linear-gradient-2)"/>
+    </clipPath>
+    <linearGradient id="linear-gradient-5" x1="0.554" y1="0.602" x2="0.867" y2="-0.071" xlink:href="#linear-gradient-2"/>
+    <clipPath id="clip-Artboard_1">
+      <rect width="375" height="558"/>
+    </clipPath>
+  </defs>
+  <g id="Artboard_1" data-name="Artboard – 1" clip-path="url(#clip-Artboard_1)">
+    <rect width="375" height="558" fill="#fae8d5"/>
+    <g id="Group_16725" data-name="Group 16725" transform="translate(69)">
+      <g id="Group_16524" data-name="Group 16524" transform="translate(212.894 0.329)" style="isolation: isolate">
+        <g id="Group_4897" data-name="Group 4897" clip-path="url(#clip-path)" style="mix-blend-mode: multiply;isolation: isolate">
+          <path id="Path_6430" data-name="Path 6430" d="M131.138,388.675,251.012,0H179.874L60,388.675h71.138" transform="translate(-92.033)" fill="url(#linear-gradient)"/>
+        </g>
+      </g>
+      <g id="Group_16525" data-name="Group 16525" transform="translate(28.524 0.329)">
+        <g id="Group_4897-2" data-name="Group 4897" clip-path="url(#clip-path-2)">
+          <path id="Path_6430-2" data-name="Path 6430" d="M123.678,325.346,242.271,0H178.593L60,325.346h63.678" transform="translate(-25.567)" fill="url(#linear-gradient-5)"/>
+        </g>
+      </g>
+      <g id="Group_16526" data-name="Group 16526" transform="translate(112.21 0.329)">
+        <g id="Group_4897-3" data-name="Group 4897" clip-path="url(#clip-path-2)">
+          <path id="Path_6430-3" data-name="Path 6430" d="M79.967,325.346,198.56,0H178.593L60,325.346H79.967" transform="translate(-25.567)" fill="url(#linear-gradient-5)"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

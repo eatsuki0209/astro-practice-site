@@ -1,0 +1,139 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import Button from "../components/Button.astro";
+import HeroImageSp from "../components/HeroImageSp.astro";
+import HeroImagePc from "../components/HeroImagePc.astro";
+
+import TitleFv from "../assets/title-fv.svg";
+import TitleFvSp from "../assets/title-fv-sp.svg";
+import Image1 from "../assets/1.jpg";
+import Image2 from "../assets/2.jpg";
+import CloudFv from "../assets/cloud-fv.svg";
+import CloudFvSp from "../assets/cloud-fv-sp.svg";
+import Bird from "../assets/bird.svg";
+import TwoTree from "../assets/two-tree.svg";
+---
+
+<Layout>
+  <section
+    class="relative overflow-hidden bg-[url(/assets/sunshine-2-sp.svg)] bg-contain bg-no-repeat md:bg-[url(/assets/sunshine-2.svg)]"
+  >
+    <HeroImagePc />
+    <HeroImageSp />
+
+    <picture>
+      <source media="(width >= 48rem)" srcset={CloudFv.src} />
+      <img
+        src={CloudFvSp.src}
+        alt=""
+        class="animate-cloud absolute -top-20 left-1/2 mx-auto max-w-none -translate-x-1/2 md:-top-60"
+      />
+    </picture>
+
+    <h2
+      class="absolute top-3/10 right-0 left-0 grid place-content-center md:top-3/20 md:right-3/20 md:left-auto"
+    >
+      <picture>
+        <source media="(width >= 48rem)" srcset={TitleFv.src} />
+        <img src={TitleFvSp.src} alt="誰でも、いつでも、どこでも。" />
+      </picture>
+    </h2>
+
+    <p
+      class="absolute top-25 left-5 text-sm font-bold [writing-mode:vertical-rl] md:top-auto md:bottom-10 md:left-16 md:text-base"
+    >
+      無料で相談できる就活生に向けた相談窓口
+    </p>
+  </section>
+
+  <section
+    class="bg-[url(/assets/bg-tree.svg)] bg-position-[46%_0] bg-no-repeat py-16 pt-80 md:bg-[url(/assets/tree-left.svg),url(/assets/tree-right.svg)] md:bg-size-[25%,25%] md:bg-position-[left,right] md:py-40"
+  >
+    <div class="container mx-auto px-4">
+      <p
+        class="flex w-full flex-col justify-center font-bold [writing-mode:vertical-rl] md:text-2xl md:leading-16"
+      >
+        <span>私たちの明日のこと。</span>
+        <span>まずは、近くのことから</span>
+        <span>始めてみませんか。</span>
+        <span>無理をしてとか、</span>
+        <span>大きなことではなく、</span>
+        <span>毎日の暮らしの中で</span>
+        <span>できることを</span>
+        <span>これまでの自分を</span>
+        <span>ちょっとだけ超えて。</span>
+      </p>
+    </div>
+  </section>
+
+  <section
+    class="pt-16 md:bg-[url(/assets/bg-footprint.svg),url(/assets/cloud.svg)] md:bg-position-[bottom_right,-500%_30%] md:bg-no-repeat"
+  >
+    <section class="grid items-center gap-8 px-6 py-16 md:grid-cols-2 md:gap-8">
+      <div class="relative">
+        <h2
+          class="absolute -top-8 right-8 z-1 text-2xl font-bold tracking-[0.6rem] text-nowrap [writing-mode:vertical-rl] md:-top-10 md:right-16 md:text-4xl md:tracking-[1rem] [&>span]:relative [&>span]:after:absolute [&>span]:after:-top-4 [&>span]:after:-left-3 [&>span]:after:z-[-1] [&>span]:after:block [&>span]:after:size-14 [&>span]:after:rounded-full [&>span]:after:bg-white md:[&>span]:after:size-18"
+        >
+          <span>大</span><span>学</span><span>生</span><span>の</span><span
+            >方</span
+          ><span>へ</span>
+        </h2>
+        <Image src={Bird} alt="" class="absolute -top-12 left-2 md:left-24" />
+        <Image src={Image1} alt="" class="rounded-4xl" />
+      </div>
+
+      <div>
+        <h3 class="text-3xl leading-normal font-bold [&>span]:block">
+          <span>マイノリティな生徒と</span><span>明るい未来へ</span>
+        </h3>
+
+        <p class="pt-4 text-sm leading-8 md:text-base [&>span]:block">
+          <span>相談室 かくかくしかじかは、</span>
+          <span>生徒さんのあらゆる不安を</span>
+          <span>明るい未来へ導く 存在ですので、ご相談ください。</span>
+        </p>
+
+        <div class="mt-8 md:max-w-60">
+          <Button href="/student/">詳しく見る</Button>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid items-center gap-8 px-6 py-20 md:grid-cols-2 md:gap-8">
+      <div class="relative md:order-2">
+        <h2
+          class="absolute -top-8 left-8 z-1 text-2xl font-bold tracking-[0.6rem] text-nowrap [writing-mode:vertical-rl] md:-top-10 md:left-16 md:text-4xl md:tracking-[1rem] [&>span]:relative [&>span]:after:absolute [&>span]:after:-top-4 [&>span]:after:-left-3 [&>span]:after:z-[-1] [&>span]:after:block [&>span]:after:size-14 [&>span]:after:rounded-full [&>span]:after:bg-white md:[&>span]:after:size-18"
+        >
+          <span>専</span><span>門</span><span>学</span><span>校</span><span
+            >の</span
+          ><span>方</span><span>へ</span>
+        </h2>
+        <Image
+          src={TwoTree}
+          alt=""
+          class="absolute -top-36 right-6 [zoom:0.6] md:-top-34 md:right-5 md:[zoom:1]"
+        />
+        <Image src={Image2} alt="" class="rounded-4xl" />
+      </div>
+
+      <div class="md:order-1">
+        <h3 class="text-3xl leading-normal font-bold [&>span]:block">
+          <span>あなたの未来と</span><span>キャリアの駆け込み寺</span>
+        </h3>
+
+        <p class="pt-4 text-sm leading-8 md:text-base [&>span]:block">
+          <span>相談室 かくかくしかじかは、</span>
+          <span>学生の皆さんが悩んでいることや、</span>
+          <span
+            >困っていることを一緒に解消していきたいと思っていますので、ご相談ください。</span
+          >
+        </p>
+
+        <div class="mt-8 md:max-w-60">
+          <Button href="/school/">詳しく見る</Button>
+        </div>
+      </div>
+    </section>
+  </section>
+</Layout>
