@@ -31,7 +31,14 @@ import DisabilitiesSp from "../assets/disabilities-sp.jpg";
 import LearnPc from "../assets/learn-1.jpg";
 import LearnSp from "../assets/learn-1-sp.jpg";
 
-const worries = [
+interface Worry {
+  title: string;
+  imageSp: ImageMetadata;
+  imagePc: ImageMetadata;
+  items: string[];
+}
+
+const worries: Worry[] = [
   {
     title: "就職活動について",
     imageSp: InterviewSp,
@@ -84,7 +91,12 @@ import Activity2 from "../assets/2-1.svg";
 import Activity3 from "../assets/3-1.svg";
 import Activity4 from "../assets/4-1.svg";
 
-const activities = [
+interface Activity {
+  title: string[];
+  image: ImageMetadata;
+}
+
+const activities: Activity[] = [
   {
     title: ["大学生の", "就職相談"],
     image: Activity3,
@@ -114,7 +126,14 @@ import CalendarSp from "../assets/calendar-1-sp.svg";
 import MessagePc from "../assets/message-1.svg";
 import MessageSp from "../assets/message-1-sp.svg";
 
-const flowSections = [
+interface FlowSection {
+  imagePc: ImageMetadata;
+  imageSp: ImageMetadata;
+  title: string[];
+  description: string[];
+}
+
+const flowSections: FlowSection[] = [
   {
     imagePc: MailPc,
     imageSp: MailSp,
@@ -156,7 +175,7 @@ import Map from "../assets/map-1.svg";
 
 import MailIcon from "../assets/mail-dark-brown.svg";
 
-import { FAQ } from "../consts";
+import { faqSections } from "../consts";
 ---
 
 <Layout class="bg-white text-sm leading-[2.25] font-medium">
@@ -414,11 +433,11 @@ import { FAQ } from "../consts";
 
       <div class="grid gap-15 md:gap-32">
         {
-          FAQ.map((faq) => (
+          faqSections.map((faqSection) => (
             <section class="grid gap-4 [counter-reset:count] md:gap-8">
-              <h3 class="text-xl font-bold md:text-2xl">{faq.title}</h3>
+              <h3 class="text-xl font-bold md:text-2xl">{faqSection.title}</h3>
 
-              {faq.items.map((item) => (
+              {faqSection.items.map((item) => (
                 <Details summary={item.q} content={item.a} />
               ))}
             </section>

@@ -2,7 +2,12 @@
 import Layout from "../layouts/Layout.astro";
 import Button from "../components/Button.astro";
 
-const priorities = [
+interface Priority {
+  label: string;
+  id: string;
+}
+
+const priorities: Priority[] = [
   { label: "第一希望", id: "first" },
   { label: "第二希望", id: "second" },
 ];

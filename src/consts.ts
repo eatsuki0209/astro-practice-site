@@ -1,10 +1,14 @@
-export const FAQ: {
+interface Faq {
+  q: string[];
+  a: string[];
+}
+
+interface FaqSection {
   title: string;
-  items: {
-    q: string[];
-    a: string[];
-  }[];
-}[] = [
+  items: Faq[];
+}
+
+export const faqSections: FaqSection[] = [
   {
     title: "相談について",
     items: [
