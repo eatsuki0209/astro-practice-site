@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import { withBase } from "../utils/url";
 import Layout from "../layouts/Layout.astro";
 import Button from "../components/Button.astro";
 import HeroImageSp from "../components/HeroImageSp.astro";
@@ -95,7 +96,7 @@ import TwoTree from "../assets/two-tree.svg";
         </p>
 
         <div class="mt-8 md:max-w-60">
-          <Button href="/student/">詳しく見る</Button>
+          <Button href={withBase("/student/")}>詳しく見る</Button>
         </div>
       </div>
     </section>
@@ -131,7 +132,7 @@ import TwoTree from "../assets/two-tree.svg";
         </p>
 
         <div class="mt-8 md:max-w-60">
-          <Button href="/school/">詳しく見る</Button>
+          <Button href={withBase("/school/")}>詳しく見る</Button>
         </div>
       </div>
     </section>

@@ -1,12 +1,13 @@
 ---
 import { Image } from "astro:assets";
+import { withBase } from "../utils/url";
 import Main from "../assets/main.svg";
 ---
 
 <header class="absolute z-20 h-22 w-full md:h-38">
   <div class="container mx-auto flex h-full items-center justify-between px-5">
     <h1 id="site-title">
-      <a href="/" class="transition hover:opacity-80">
+      <a href={withBase("/")} class="transition hover:opacity-80">
         <Image src={Main} alt="かくかくしかじか" class="w-24 md:w-full" />
       </a>
     </h1>
@@ -37,10 +38,10 @@ import Main from "../assets/main.svg";
       <ul
         class="grid gap-8 text-center text-xl font-bold text-shadow-[0_0_0.5rem_#fae8d5] md:gap-16 md:text-start md:text-3xl md:[writing-mode:vertical-rl] [&_a]:transition [&_a]:hover:text-[#d7715f]"
       >
-        <li><a href="/contact/">無料相談</a></li>
-        <li><a href="/school/">専門学生の方へ</a></li>
-        <li><a href="/student/">大学生の方へ</a></li>
-        <li><a href="/">ホーム</a></li>
+        <li><a href={withBase("/contact/")}>無料相談</a></li>
+        <li><a href={withBase("/school/")}>専門学生の方へ</a></li>
+        <li><a href={withBase("/student/")}>大学生の方へ</a></li>
+        <li><a href={withBase("/")}>ホーム</a></li>
       </ul>
     </nav>
   </div>

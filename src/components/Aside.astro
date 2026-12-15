@@ -1,5 +1,5 @@
 ---
-
+import { withBase } from "../utils/url";
 ---
 
 <aside class="fixed right-0 bottom-0 left-0 z-10 md:bottom-4 md:left-auto">
@@ -9,7 +9,7 @@
     >
       <li>
         <a
-          href="/contact/"
+          href={withBase("/contact/")}
           class="flex items-center justify-center gap-2 rounded-t-2xl border border-[#d7715f] bg-[#d7715f] py-6 text-sm font-bold tracking-widest text-white transition [block-size:2.5rem] hover:bg-white hover:text-[#d7715f] md:rounded-none md:rounded-l-2xl md:px-6 md:text-lg"
         >
           <svg
